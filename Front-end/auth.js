@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:3000';
+const API_BASE_URL = 'https://ticketfaso-production-762dcd87.up.railway.app';
 
 function getOrCreateMessageElement(form) {
     let message = form.querySelector('.form-message');
