@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>— Portail de connexion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="auth-card" id="authCard">
+
+    <!-- Login -->
+    <form class="form-panel form-login" autocomplete="off">
+      <div>
+        <p class="form-eyebrow">session active</p>
+        <h1>Content de vous revoir</h1>
+        <p class="sub">Connectez-vous pour retrouver vos projets et vos snippets sauvegardés.</p>
+      </div>
+
+      <div class="field">
+        <label for="login-email">Adresse e-mail</label>
+        <input id="login-email" type="email" placeholder="vous@exemple.com" required>
+      </div>
+      <div class="field">
+        <label for="login-pwd">Mot de passe</label>
+        <input id="login-pwd" type="password" placeholder="••••••••" required>
+      </div>
+
+      <div class="row-between">
+        <label class="checkbox-row">
+          <input type="checkbox"> Se souvenir de moi
+        </label>
+        <a class="link-muted" href="passwordforget.html">Mot de passe oublié ?</a>
+      </div>
+
+      <button class="btn-primary" type="submit">Se connecter</button>
+      <p class="form-message" role="status" aria-live="polite"></p>
+
+      <p class="switch-mobile">Pas encore de compte ? <a href="Inscription.html">Créer un compte</a></p>
+    </form>
+
+  </div>
+
+  <footer>En continuant, vous acceptez nos <a href="#">conditions</a> et notre <a href="#">politique de confidentialité</a>.
+        <a href="./Inscription.html">Créer un compte</a>
+  </footer>
+
+</div>
+<script src="./auth.js"></script>
+</body>
+</html>

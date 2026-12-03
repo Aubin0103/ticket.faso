@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Faso-Ticket - Acheter les passes de vos événements favoris en ligne">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23151F35'/%3E%3Crect x='6' y='14' width='3' height='12' fill='%23B4482F'/%3E%3Crect x='11' y='6' width='3' height='20' fill='%23E0A730'/%3E%3Crect x='16' y='18' width='3' height='8' fill='%23F6EFDC'/%3E%3Crect x='21' y='10' width='3' height='16' fill='%23B4482F'/%3E%3C/svg%3E">
+    <title>Faso-Ticket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div id="root"></div>
+        <div class="wrap navbar-wrap">
+            <img src="fasoticket_logo.png" alt="Logo FasoTicket" class="site-logo">
+            <a class="logo" href="#">
+                <div class="logo-mark"><span></span><span></span><span></span><span></span></div>
+                <span class="logo-text">Faso-Ticket</span>
+            </a>
+
+            <form class="search-box" id="searchForm">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" placeholder="Rechercher un évènement..."
+                    aria-label="Rechercher un évènement">
+                <button type="submit" class="btn btn-search">Voir</button>
+            </form>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#interfaces">Ajouter un événement</a>
+                <a href="#process">Accueil</a>
+                <a href="#events">Événements</a>
+                <a href="#contacts">Contacts</a>
+                <a href="#faq">FAQ</a>
+                <a href="./connexion.html">Connexion</a>
+                <a href="./Inscription.html">Inscription</a>
+
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="process">
+        <div class="wrap hero-wrap">
+            <div class="hero-content">
+                <span class="hero-tag">Plateforme de billetterie en ligne</span>
+                <h1>Bienvenue sur FasoTicket</h1>
+                <p>Découvrez les événements, artistes et salles près de chez vous, et achetez vos billets en quelques
+                    clics.</p>
+                <div class="hero-actions">
+                    <a href="#events" class="btn btn-primary">Voir les événements</a>
+                    <a href="#interfaces" class="btn btn-outline">Publier un événement</a>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <h3>Pourquoi les visiteurs aiment Faso-Ticket</h3>
+                <ul class="hero-stat-list">
+                    <li><span>Billets sécurisés</span><strong>100%</strong></li>
+                    <li><span>Validation instantanée</span><strong>24/7</strong></li>
+                    <li><span>Paiements mobiles</span><strong>Orange + Wave</strong></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="events" id="events">
+        <div class="wrap">
+            <div class="section-header">
+                <h2>Événements à venir</h2>
+                <p>Choisissez votre événement et achetez rapidement vos billets.</p>
+            </div>
+
+            <p>Découvrez les derniers concerts et festivals ajoutés à notre sélection.</p>
+
+            <div class="event-grid">
+                <article class="event-card" data-event-title="Concert de Sosky Lamelo" data-event-date="1er Août 2026"
+                    data-event-venue="Théâtre populaire de Koudougou" data-event-price="2000" data-simple-price="2000"
+                    data-vip-price="5000">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80"
+                            alt="Concert de Sosky Lamelo">
+                        <span class="event-badge">En vedette</span>
+                    </div>
+
+                    <div class="event-content">
+                        <div>
+                            <h3 class="event-title">Concert de Sosky Lamelo</h3>
+                            <span class="ticket-type-badge">Billet Simple</span>
+                            <p class="event-description">Un concert exceptionnel à ne pas rater.</p>
+                            <div class="event-meta">
+                                <p><strong>Date :</strong> 1er Août 2026</p>
+                                <p><strong>Lieu :</strong> Théâtre populaire de Koudougou</p>
+                                <p><strong>Simple :</strong> 2000 FCFA</p>
+                                <p><strong>VIP :</strong> 5000 FCFA</p>
+                            </div>
+                        </div>
+
+
+                        <div class="ticket-selector">
+                            <label>Type de billet</label>
+                            <select class="ticket-type-select" aria-label="Type de billet">
+                                <option value="simple">Simple</option>
+                                <option value="vip">VIP</option>
+                            </select>
+                            <label>Nombre de billets</label>
+                            <div class="counter">
+                                <button type="button" class="counter-btn" data-action="decrease">−</button>
+                                <span class="ticket-count">1</span>
+                                <button type="button" class="counter-btn" data-action="increase">+</button>
+                            </div>
+                            <p class="ticket-total">Total : <span class="ticket-total-amount">2000</span> FCFA</p>
+                            <div class="card-actions">
+                                <button type="button" class="btn btn-primary btn-buy">Acheter le billet</button>
+                                <button type="button" class="btn btn-danger btn-delete">🗑️ Supprimer</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-event-title="Concert de Skanay" data-event-date="2 Août 2026"
+                    data-event-venue="Théâtre populaire de Koudougou" data-event-price="3000" data-simple-price="3000"
+                    data-vip-price="7000">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80"
+                            alt="Concert de Skanay">
+                        <span class="event-badge">En vedette</span>
+                    </div>
+
+                    <div class="event-content">
+                        <div>
+                            <h3 class="event-title">Concert de Skanay</h3>
+                            <span class="ticket-type-badge">Billet Simple</span>
+                            <p class="event-description">Une soirée de qualité avec un public en délire.</p>
+                            <div class="event-meta">
+                                <p><strong>Date :</strong> 2 Août 2026</p>
+                                <p><strong>Lieu :</strong> Théâtre populaire de Koudougou</p>
+                                <p><strong>Simple :</strong> 3000 FCFA</p>
+                                <p><strong>VIP :</strong> 7000 FCFA</p>
+                            </div>
+                        </div>
+
+                        <div class="ticket-selector">
+                            <label>Type de billet</label>
+                            <select class="ticket-type-select" aria-label="Type de billet">
+                                <option value="simple">Simple</option>
+                                <option value="vip">VIP</option>
+                            </select>
+                            <label>Nombre de billets</label>
+                            <div class="counter">
+                                <button type="button" class="counter-btn" data-action="decrease">−</button>
+                                <span class="ticket-count">1</span>
+                                <button type="button" class="counter-btn" data-action="increase">+</button>
+                            </div>
+                            <p class="ticket-total">Total : <span class="ticket-total-amount">3000</span> FCFA</p>
+                            <div class="card-actions">
+                                <button type="button" class="btn btn-primary btn-buy">Acheter le billet</button>
+                                <button type="button" class="btn btn-danger btn-delete">🗑️ Supprimer</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card new-event" data-event-title="Festival Africain" data-event-date="5 Août 2026"
+                    data-event-venue="Palais des Sports de Ouagadougou" data-event-price="2500" data-simple-price="2500"
+                    data-vip-price="6000">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80"
+                            alt="Festival Africain">
+                        <span class="event-badge event-badge-new">Nouveau</span>
+                    </div>
+
+                    <div class="event-content">
+                        <div>
+                            <h3 class="event-title">Festival Africain</h3>
+                            <span class="ticket-type-badge">Billet Simple</span>
+                            <p class="event-description">Vivez une soirée de musique et de danse avec les meilleurs
+                                artistes du pays.</p>
+                            <div class="event-meta">
+                                <p><strong>Date :</strong> 5 Août 2026</p>
+                                <p><strong>Lieu :</strong> Palais des Sports de Ouagadougou</p>
+                                <p><strong>Simple :</strong> 2500 FCFA</p>
+                                <p><strong>VIP :</strong> 6000 FCFA</p>
+                            </div>
+                        </div>
+
+                        <div class="ticket-selector">
+                            <label>Type de billet</label>
+                            <select class="ticket-type-select" aria-label="Type de billet">
+                                <option value="simple">Simple</option>
+                                <option value="vip">VIP</option>
+                            </select>
+                            <label>Nombre de billets</label>
+                            <div class="counter">
+                                <button type="button" class="counter-btn" data-action="decrease">−</button>
+                                <span class="ticket-count">1</span>
+                                <button type="button" class="counter-btn" data-action="increase">+</button>
+                            </div>
+                            <p class="ticket-total">Total : <span class="ticket-total-amount">2500</span> FCFA</p>
+                            <div class="card-actions">
+                                <button type="button" class="btn btn-primary btn-buy">Acheter le billet</button>
+                                <button type="button" class="btn btn-danger btn-delete">🗑️ Supprimer</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="interfaces" id="interfaces">
+        <div class="wrap interfaces-wrap">
+            <div class="section-header">
+                <h2>Ajouter un évènement</h2>
+                <p>Publiez rapidement votre événement dans la liste et faites-le apparaître en haut de la page.</p>
+            </div>
+            <form class="event-form" id="eventForm">
+                <div class="form-grid">
+                    <label class="field">
+                        <span>Nom d'évènement</span>
+                        <input type="text" name="eventTitle" required placeholder="Ex: Soirée Afro Jazz">
+                    </label>
+                    <label class="field">
+                        <span>Catégorie</span>
+                        <select name="eventCategory" required>
+                            <option value="">Choisir…</option>
+                            <option>Art</option>
+                            <option>Divertissement</option>
+                            <option>Musique</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Date</span>
+                        <input type="text" name="eventDate" required placeholder="Ex: 12 Août 2026">
+                    </label>
+                    <label class="field">
+                        <span>Lieu</span>
+                        <input type="text" name="eventVenue" required placeholder="Ex: Palais des Sports">
+                    </label>
+                    <label class="field">
+                        <span>Prix simple (FCFA)</span>
+                        <input type="number" name="eventSimplePrice" required min="100" step="100" placeholder="2000">
+                    </label>
+                    <label class="field">
+                        <span>Prix VIP (FCFA)</span>
+                        <input type="number" name="eventVipPrice" required min="100" step="100" placeholder="5000">
+                    </label>
+                    <label class="field">
+                        <span>Description</span>
+                        <textarea name="eventDescription" rows="3"
+                            placeholder="Ajoutez une courte description..."></textarea>
+                    </label>
+                    <div class="photo-upload">
+                        <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)">
+                        <label for="photoInput" class="upload-label">📷 Ajouter une photo</label>
+                        <img id="photoPreview" style="display:none; max-width:200px; margin-top:10px;">
+                    </div>
+                    
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Publier la fiche</button>
+                    <p class="form-message" id="eventFormMessage" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+
+    <div id="checkoutModal" class="modal" aria-hidden="true">
+        <div class="modal-overlay" data-close="checkoutModal"></div>
+        <div class="modal-card">
+            <button type="button" class="modal-close" data-close="checkoutModal" aria-label="Fermer">&times;</button>
+            <h3 class="modal-title">Finaliser votre achat</h3>
+            <p class="modal-subtitle">Concert de Sosky Lamelo • 1er Août 2026</p>
+
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="buyerName">Nom et Prénom</label>
+                    <input type="text" id="buyerName" required placeholder="Ex: Aubin BOUGMA">
+                </div>
+                <div class="form-group">
+                    <label for="buyerContact">Email ou numéro de confirmation</label>
+                    <input type="text" id="buyerContact" required placeholder="Ex: +226 70 00 00 00">
+                </div>
+
+                <div class="form-group">
+                    <label>Mode de paiement</label>
+                    <div class="payment-options">
+                        <label class="payment-card active" id="cardOrange">
+                            <input type="radio" name="paymentMethod" value="Orange Money" checked>
+                            <div class="payment-card-content">
+                                <span class="provider-icon">🟠</span>
+                                <div class="provider-details">
+                                    <strong>Orange Money</strong>
+                                    <small>Paiement rapide via mobile</small>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-card" id="cardWave">
+                            <input type="radio" name="paymentMethod" value="Wave">
+                            <div class="payment-card-content">
+                                <span class="provider-icon">🐧</span>
+                                <div class="provider-details">
+                                    <strong>Wave</strong>
+                                    <small>Paiement instantané sans frais</small>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="paymentPhoneGroup">
+                    <label for="paymentPhone" id="paymentPhoneLabel">Numéro Orange Money</label>
+                    <input type="tel" id="paymentPhone" required placeholder="Ex: 70 12 34 56">
+                </div>
+
+                <div class="form-group om-instruction" id="omInstructionGroup">
+                    <p class="instruction-text">💡 Pour finaliser avec Orange Money, autorisez le prélèvement depuis
+                        votre mobile en composant le <strong>*144*4*6*montant#</strong>.</p>
+                </div>
+
+                <div class="form-group wave-instruction hidden" id="waveInstructionGroup">
+                    <p class="instruction-text">💡 Vous serez redirigé vers l'application Wave pour valider la
+                        transaction en 1 clic.</p>
+                </div>
+
+                <div class="checkout-summary">
+                    <div class="summary-row"><span>Nombre de billets :</span><strong id="summaryCount">1</strong></div>
+                    <div class="summary-row"><span>Montant total :</span><strong id="summaryTotal">2000 FCFA</strong>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitPaymentBtn" class="btn btn-primary btn-confirm">Payer avec Orange
+                    Money</button>
+            </form>
+
+            <div id="paymentProcessing" class="payment-processing hidden">
+                <div class="spinner"></div>
+                <p id="processingText">Validation du paiement en cours...</p>
+                <small>Veuillez patienter sans fermer la fenêtre</small>
+            </div>
+        </div>
+    </div>
+
+    <div id="otpModal" class="modal" aria-hidden="true">
+        <div class="modal-overlay" data-close="otpModal"></div>
+        <div class="modal-card otp-modal-card">
+            <button type="button" class="modal-close" data-close="otpModal" aria-label="Fermer">&times;</button>
+            <h3 class="modal-title">🔐 Confirmation par Code OTP</h3>
+            <p class="modal-subtitle">Un code de sécurité SMS a été envoyé au <strong id="otpPhoneDisplay">+226 70 00 00
+                    00</strong></p>
+
+            <div class="otp-demo-alert hidden" id="otpDemoAlert">
+                <span>🧪 <strong>Mode test (sandbox) :</strong> code OTP = <strong id="otpDemoCode">----</strong></span>
+            </div>
+
+            <form id="otpForm">
+                <div class="form-group">
+                    <label for="otpInput">Saisissez le code OTP reçu par SMS</label>
+                    <input type="text" id="otpInput" maxlength="4" required placeholder="4 8 2 9"
+                        class="otp-input-field" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <p id="otpErrorMsg" class="otp-error-msg hidden">⚠️ Code OTP incorrect. Veuillez vérifier le code reçu.
+                </p>
+                <button type="submit" class="btn btn-primary btn-confirm">Valider le paiement</button>
+                <button type="button" id="resendOtpBtn" class="btn btn-outline resend-btn">Renvoyer le code OTP</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="ticketModal" class="modal" aria-hidden="true">
+        <div class="modal-overlay" data-close="ticketModal"></div>
+        <div class="modal-card ticket-pass-card">
+            <button type="button" class="modal-close" data-close="ticketModal" aria-label="Fermer">&times;</button>
+            <div class="ticket-pass" id="printableTicket">
+                <div class="ticket-header">
+                    <div class="ticket-brand">FasoTicket</div>
+                    <span class="ticket-badge">Billet Valide</span>
+                </div>
+                <div class="ticket-body">
+                    <div class="ticket-info">
+                        <h4 id="passEventTitle">Concert de Sosky Lamelo</h4>
+                        <div class="ticket-meta">
+                            <p><strong>Réf :</strong> <span id="passRef">TKT-0000-0000</span></p>
+                            <p><strong>Titulaire :</strong> <span id="passName">-</span></p>
+                            <p><strong>Billets :</strong> <span id="passQty">1</span></p>
+                            <p><strong>Prix unitaire :</strong> <span id="passUnitPrice">2000 FCFA</span></p>
+                            <p><strong>Total payé :</strong> <span id="passTotal">2000 FCFA</span></p>
+                            <p><strong>Paiement :</strong> <span id="passPaymentMethod"
+                                    class="badge-payment om-badge">Orange Money</span> (<span
+                                    id="passTxId">OM-000000</span>)</p>
+                            <p><strong>Type :</strong> <span id="passTicketType">Simple</span></p>
+                            <p><strong>Date Event :</strong> 1er Août 2026</p>
+                            <p><strong>Lieu :</strong> Théâtre populaire de Koudougou</p>
+                        </div>
+                    </div>
+                    <div class="ticket-qr-container">
+                        <div id="qrcode"></div>
+                        <p class="qr-hint">Scannez pour vérifier la validité du billet</p>
+                    </div>
+                </div>
+            </div>
+            <div class="ticket-actions">
+                <button type="button" id="downloadQrBtn" class="btn btn-primary">Télécharger le QR Code</button>
+                <button type="button" id="printTicketBtn" class="btn btn-secondary">Imprimer le Billet</button>
+                <button type="button" class="btn btn-outline" data-close="ticketModal">Fermer</button>
+            </div>
+        </div>
+    </div>
+    <section class="faq" id="faq">
+        <div class="wrap">
+            <div class="section-header">
+                <h2>Questions fréquentes</h2>
+                <p>Voici les réponses aux questions les plus courantes.</p>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Comment acheter un billet ?</summary>
+                    <p>Choisissez un événement, définissez le nombre de billets, puis validez votre achat.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Est-ce que je peux payer par Orange Money ?</summary>
+                    <p>Oui, la plateforme prend en charge Orange Money et Wave.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Comment recevoir mon billet ?</summary>
+                    <p>Votre billet est généré après validation du paiement et peut être imprimé ou téléchargé.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="wrap">
+            <p>Contactez-nous via WhatsApp si besoin au <strong>+226 65 48 20 29</strong></p>
+            <p class="footer-copy">© 2026 FasoTicket • Tous droits réservés</p>
+        </div>
+        <div class="wrap foot-bottom">
+            <p>Nous offrons également des formations avancées en trading de forex et gestion financière</p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>

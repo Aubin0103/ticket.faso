@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+.env
+.env.*
+!.env.example
+
+qr-*.png
+*.log
+*.tmp
+*.pyc
+__pycache__/

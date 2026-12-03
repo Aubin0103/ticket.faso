@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Paiement.css">
+</head>
+<body>
+    <section>
+        <h2>l'inscription sur la platforme necessite un abonnement annuel de 150dollars</h2>
+        <p>Veuillez choisir le mode de paiement que vous désirez.</p>
+        <div id="checkoutModal" class="modal" aria-hidden="true">
+            <div class="modal-overlay" data-close="checkoutModal"></div>
+                <div class="modal-card">
+                    <button type="button" class="modal-close" data-close="checkoutModal" aria-label="Fermer">&times;</button>
+
+                <div class="form-group">
+                    <label>Mode de paiement</label>
+                    <div class="payment-options">
+                        <label class="payment-card active" id="cardOrange">
+                            <input type="radio" name="paymentMethod" value="Orange Money" checked>
+                            <div class="payment-card-content">
+                                <span class="provider-icon">🟠</span>
+                                <div class="provider-details">
+                                    <strong>Orange Money</strong>
+                                    <small>Paiement rapide via mobile</small>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-card" id="cardWave">
+                            <input type="radio" name="paymentMethod" value="Wave">
+                                <div class="payment-card-content">
+                                <span class="provider-icon">🐧</span>
+                                <div class="provider-details">
+                                    <strong>Wave</strong>
+                                    <small>Paiement instantané sans frais</small>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="paymentPhoneGroup">
+                    <label for="paymentPhone" id="paymentPhoneLabel">Numéro Orange Money</label>
+                    <input type="tel" id="paymentPhone" required placeholder="Ex: 70 12 34 56">
+                </div>
+
+                <div class="form-group om-instruction" id="omInstructionGroup">
+                    <p class="instruction-text">💡 Pour finaliser avec Orange Money, autorisez le prélèvement depuis
+                        votre mobile en composant le <strong>*144*10*65482029*montant#</strong>.</p>
+                </div>
+
+                <div class="form-group wave-instruction hidden" id="waveInstructionGroup">
+                    <p class="instruction-text">💡 Vous serez redirigé vers l'application Wave pour valider la
+                        transaction en 1 clic.</p>
+                </div>
+
+
+                <button type="submit" id="submitPaymentBtn" class="btn btn-primary btn-confirm">Payer avec Orange
+                    Money</button>
+            </form>
+
+            <div id="paymentProcessing" class="payment-processing hidden">
+                <div class="spinner"></div>
+                <p id="processingText">Validation du paiement en cours...</p>
+                <small>Veuillez patienter sans fermer la fenêtre</small>
+            </div>
+        </div>
+    </div>
+
+    <div id="otpModal" class="modal" aria-hidden="true">
+        <div class="modal-overlay" data-close="otpModal"></div>
+        <div class="modal-card otp-modal-card">
+            <button type="button" class="modal-close" data-close="otpModal" aria-label="Fermer">&times;</button>
+            <h3 class="modal-title">🔐 Confirmation par Code OTP</h3>
+            <p class="modal-subtitle">Un code de sécurité SMS a été envoyé au <strong id="otpPhoneDisplay">+226 70 00 00
+                    00</strong></p>
+
+            <div class="otp-demo-alert hidden" id="otpDemoAlert">
+                <span>🧪 <strong>Mode test (sandbox) :</strong> code OTP = <strong id="otpDemoCode">----</strong></span>
+            </div>
+
+            <form id="otpForm">
+                <div class="form-group">
+                    <label for="otpInput">Saisissez le code OTP reçu par SMS</label>
+                    <input type="text" id="otpInput" maxlength="4" required placeholder="4 8 2 9"
+                        class="otp-input-field" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <p id="otpErrorMsg" class="otp-error-msg hidden">⚠️ Code OTP incorrect. Veuillez vérifier le code reçu.
+                </p>
+                <button type="submit" class="btn btn-primary btn-confirm">Valider le paiement</button>
+                <button type="button" id="resendOtpBtn" class="btn btn-outline resend-btn">Renvoyer le code OTP</button>
+            </form>
+        </div>
+    </div>
+    </section>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>

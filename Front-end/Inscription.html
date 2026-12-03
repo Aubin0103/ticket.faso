@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+    <link rel="stylesheet" href="inscription.css">
+</head>
+<body>
+     <section>
+        <div class="wrap">
+            <h1>Inscription</h1>
+            <p>Veuillez entrer vos informations</p>
+            <form class="form-group" autocomplete="off">
+                <div class="input-box">
+                    <label for="signup-email">Adresse e-mail</label>
+                    <input id="signup-email" type="email" placeholder="vous@exemple.com" required>
+                </div>
+                <div class="input-box">
+                    <label for="signup-pwd">Mot de passe</label>
+                    <input id="signup-pwd" type="password" placeholder="8 caractères minimum" required minlength="8">
+                </div>
+                <button type="submit" class="btn">Créer un compte</button>
+                <p class="form-message" role="status" aria-live="polite"></p>
+                <p class="switch-mobile">Déjà un compte ? <a href="connexion.html">Se connecter</a></p>
+            </form>
+        </div>
+    </section>
+
+    <script src="./auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

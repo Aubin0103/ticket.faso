@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id               Int       @id @default(autoincrement())
+  email            String    @unique
+  passwordHash     String
+  emailVerifyToken String?   @unique
+  status           String    @default("pending")
+  role             String    @default("user")
+  resetToken       String?   @unique
+  resetTokenExpiry DateTime?
+  createdAt        DateTime  @default(now())
+  events           Event[]   @relation("EventsCreated")
+}
+
+model Event {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String?
+  date        String
+  venue       String
+  simplePrice Int
+  vipPrice    Int
+  description String?
+  imageUrl    String?
+  mapImageUrl String?
+  createdAt   DateTime @default(now())
+  createdById Int
+  createdBy   User     @relation("EventsCreated", fields: [createdById], references: [id])
+  orders      Order[]
+}
+
+model Order {
+  id           Int      @id @default(autoincrement())
+  eventId      Int
+  event        Event    @relation(fields: [eventId], references: [id])
+  buyerName    String
+  buyerContact String
+  ticketType   String
+  quantity     Int
+  unitPrice    Int
+  totalAmount  Int
+  status       String   @default("pending")
+  createdAt    DateTime @default(now())
+  ticket       Ticket?
+  payments     Payment[]
+}
+
+model Payment {
+  id                    Int      @id @default(autoincrement())
+  orderId               Int
+  order                 Order    @relation(fields: [orderId], references: [id])
+  provider              String
+  phoneNumber           String?
+  amount                Int
+  status                String
+  providerTransactionId String?  @unique
+  rawWebhookPayload     String?
+  createdAt             DateTime @default(now())
+}
+
+model Ticket {
+  id          Int      @id @default(autoincrement())
+  orderId     Int      @unique
+  order       Order    @relation(fields: [orderId], references: [id])
+  ticketRef   String   @unique
+  qrSignature String
+  createdAt   DateTime @default(now())
+}
+
+model EmailLog {
+  id        Int      @id @default(autoincrement())
+  toAddress String
+  subject   String
+  type      String
+  status    String
+  errorMsg  String?
+  createdAt DateTime @default(now())
+}

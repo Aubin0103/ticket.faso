@@ -1,0 +1,119 @@
+:root{
+    --primary-color: #081120;
+    --accent-color: #f59e0b;
+    --accent-strong: #fb923c;
+    --bg-color: #020617;
+    --text-light: #f8fafc;
+    --text-muted: #94a3b8;
+    --card-bg: rgba(8, 17, 32, 0.95);
+    --border-soft: rgba(148, 163, 184, 0.2);
+    --primary-blue: #2563eb;
+    --success-color: #22c55e;
+    --danger-color: #ef4444;
+    --shadow: 0 18px 45px rgba(2, 6, 23, 0.35);
+
+}
+    body{
+      background: linear-gradient(180deg, #12061f 0%, #1d0d3a 100%);
+      min-height:100vh;
+      display:flex;
+      width: 100%;
+      justify-content:center;
+      align-items:center;
+      color:#f8f8ff;
+    }
+
+    section{
+      background: rgba(16, 9, 38, 0.96);
+      padding:30px ;
+      width: 420px;
+      border-radius:24px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+      backdrop-filter: blur(14px);
+    }
+
+    section h1{
+      font-size: 40px;
+      height: 80px;
+      text-align:center;
+      margin-bottom:10px;
+      color:#f8f8ff;
+    }
+
+    section p{
+      text-align:center;
+      margin-bottom:30px;
+      color: rgba(248,250,252,0.78);
+    }
+
+    .input-box{
+      margin-bottom:20px;
+      width: 100%;
+      position: relative;
+    }
+
+    .input-box label{
+      display:block;
+      margin-bottom:5px;
+      font-weight:bold;
+      border-radius: 22%;
+    }
+
+    .input-box input{
+      width:100%;
+      padding:15px;
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:14px;
+      background: rgba(255,255,255,0.06);
+      color: #f8f8ff;
+      font-size: 14px;
+      position: relative;
+    }
+
+    .input-box label{
+      display:block;
+      margin-bottom:8px;
+      color: rgba(248,250,252,0.78);
+      font-size: 13px;
+      font-weight:500;
+    }
+
+    .input-box input:focus{
+      border-color: rgba(154,119,255,0.95);
+      outline:none;
+      box-shadow: 0 0 0 4px rgba(154,119,255,0.18);
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background: linear-gradient(135deg, #6bf1d2 0%, #9a77ff 100%);
+      color:#0f172a;
+      font-size:16px;
+      cursor:pointer;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 36px rgba(107,241,210,0.22);
+      font-weight:700;
+    }
+    button:hover{
+      filter: brightness(1.04);
+    }
+
+    .switch-mobile{
+      text-align:center;
+      color: rgba(248,250,252,0.76);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .switch-mobile a{
+      color: #ff64d3;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    .switch-mobile a:hover{
+      color: #6bf1d2;
+    }
